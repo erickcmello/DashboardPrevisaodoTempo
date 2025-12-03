@@ -1,0 +1,164 @@
+/* ---------- RESET ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+/* ---------- VARIÁVEIS DO TEMA ---------- */
+:root {
+    --bg: #e7eef7;
+    --text: #1d1d1d;
+    --card: rgba(255, 255, 255, 0.75);
+    --shadow: rgba(0, 0, 0, 0.1);
+    --gradient: linear-gradient(145deg, #ffffff, #d8e0eb);
+}
+
+body.dark {
+    --bg: #101820;
+    --text: #ffffff;
+    --card: rgba(20, 30, 40, 0.8);
+    --shadow: rgba(0, 0, 0, 0.4);
+    --gradient: linear-gradient(145deg, #1a2632, #0d141b);
+}
+
+/* ---------- LAYOUT ---------- */
+body {
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 30px;
+    transition: 0.3s ease-in-out;
+}
+
+header {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: bold;
+    text-shadow: 0 2px 4px var(--shadow);
+}
+
+/* ---------- INPUTS E BOTÕES ---------- */
+.controls {
+    margin-top: 15px;
+}
+
+.controls input {
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    width: 230px;
+    background: var(--card);
+    box-shadow: 0 4px 10px var(--shadow);
+    backdrop-filter: blur(10px);
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.controls button {
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: var(--gradient);
+    color: var(--text);
+    margin-left: 5px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px var(--shadow);
+    transition: 0.2s;
+}
+
+.controls button:hover {
+    transform: translateY(-2px);
+}
+
+/* ---------- BOTÃO DE TEMA ESTILIZADO ---------- */
+#themeToggle {
+    font-size: 1.4rem;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- CARDS DO DASHBOARD ---------- */
+.card {
+    background: var(--card);
+    margin: 25px 20px;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px var(--shadow);
+    backdrop-filter: blur(14px);
+    transition: 0.3s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card h2 {
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* ---------- PREVISÃO 5 DIAS ---------- */
+#forecastContainer {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.forecast-item {
+    min-width: 140px;
+    background: var(--gradient);
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    color: var(--text);
+    box-shadow: 0 6px 15px var(--shadow);
+}
+
+.forecast-item strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 1rem;
+}
+
+/* ---------- GRÁFICOS ---------- */
+canvas {
+    margin-top: 20px;
+    background: var(--card);
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px var(--shadow);
+}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .controls input {
+        width: 80%;
+        margin-bottom: 10px;
+    }
+
+    #forecastContainer {
+        flex-direction: column;
+    }
+
+    .forecast-item {
+        min-width: 100%;
+    }
+}

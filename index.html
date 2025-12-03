@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Previsão do Tempo</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light">
+    <header>
+        <h1>Previsão do Tempo</h1>
+
+        <div class="controls">
+            <input type="text" id="cityInput" placeholder="Buscar cidade...">
+            <button id="searchBtn">Buscar</button>
+            <button id="geoBtn">📍 Usar Localização</button>
+
+            <button id="themeToggle">🌙</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- CLIMA ATUAL -->
+        <section id="currentWeather" class="card">
+            <h2>Clima Atual</h2>
+            <p id="currentCity"></p>
+            <p id="currentTemp"></p>
+            <p id="currentDesc"></p>
+        </section>
+
+        <!-- PREVISÃO 5 DIAS -->
+        <section id="forecast" class="card">
+            <h2>Previsão 5 Dias</h2>
+            <div id="forecastContainer"></div>
+        </section>
+
+        <!-- GRÁFICOS -->
+        <section class="card">
+            <h2>Gráficos</h2>
+            <canvas id="tempChart"></canvas>
+            <canvas id="humidityChart"></canvas>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
